@@ -1,0 +1,52 @@
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+u0/OUT1                                10.00   13.60   -3.60 (VIOLATED)
+u10/D                                  10.00   13.60   -3.60 (VIOLATED)
+u10/PRB                                10.00   13.60   -3.60 (VIOLATED)
+u11/IN1                                10.00   13.60   -3.60 (VIOLATED)
+u118/IN4                               10.00   13.60   -3.60 (VIOLATED)
+u119/IN2                               10.00   13.60   -3.60 (VIOLATED)
+u12/IN1                                10.00   13.60   -3.60 (VIOLATED)
+u120/IN2                               10.00   13.60   -3.60 (VIOLATED)
+u128/IN1                               10.00   13.60   -3.60 (VIOLATED)
+u13/IN1                                10.00   13.60   -3.60 (VIOLATED)
+u14/IN1                                10.00   13.60   -3.60 (VIOLATED)
+u162/IN3                               10.00   13.60   -3.60 (VIOLATED)
+u163/IN1                               10.00   13.60   -3.60 (VIOLATED)
+u176/IN1                               10.00   13.60   -3.60 (VIOLATED)
+u24/IN2                                10.00   13.60   -3.60 (VIOLATED)
+u5/IN2                                 10.00   13.60   -3.60 (VIOLATED)
+u7/D                                   10.00   13.60   -3.60 (VIOLATED)
+u76/C                                  10.00   13.60   -3.60 (VIOLATED)
+u77/B                                  10.00   13.60   -3.60 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+u0/OUT1                                  20     31    -11 (VIOLATED)
+u3/OUT1                                  20     21     -1 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+u0/OUT1                                 0.81    2.68   -1.88 (VIOLATED)
+u3/OUT1                                 0.81    2.54   -1.73 (VIOLATED)
+u7/QB                                   0.81    2.07   -1.27 (VIOLATED)
+u10/QB                                  0.81    2.07   -1.26 (VIOLATED)
+u9/Q                                    0.81    2.03   -1.23 (VIOLATED)
+u6/Q                                    0.81    2.00   -1.19 (VIOLATED)
+u64/OUT1                                0.81    1.16   -0.36 (VIOLATED)
+u172/Q                                  0.81    1.08   -0.27 (VIOLATED)
+u173/Q                                  0.81    1.06   -0.25 (VIOLATED)
+u118/OUT1                               0.81    1.06   -0.25 (VIOLATED)
+u175/OUT1                               0.81    1.05   -0.25 (VIOLATED)
+u174/OUT1                               0.81    1.05   -0.24 (VIOLATED)
+u117/OUT1                               0.81    0.96   -0.15 (VIOLATED)
+u177/OUT1                               1.24    1.32   -0.08 (VIOLATED)
+u63/OUT1                                0.81    0.83   -0.03 (VIOLATED)
+u10/Q                                   0.81    0.83   -0.02 (VIOLATED)
+

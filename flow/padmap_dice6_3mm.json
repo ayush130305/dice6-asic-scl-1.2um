@@ -1,0 +1,37 @@
+{
+  "_comment": "Pad map for dice6 in SCL's 3 mm frame (frame3mmx3mm_opad: the 11 output pads in opad_list swapped from AIPAD00 to OPAD04). Core-block port -> frame net. Matches rtl/chip/dice6_chip.v.",
+  "design": "dice6_core",
+  "netlist": "syn/dice6_core_netlist.v",
+  "sdc": "syn/dice6_core.sdc",
+  "frame_gds": "layout/frame/frame3mmx3mm_opad.gds",
+  "frame_cdl": "layout/frame/frame3mmx3mm_opad.cdl",
+  "core_origin": [700.0, 700.0],
+  "die_size": [1600.0, 1600.0],
+  "core_margin": 100.0,
+  "pin_span": [150.0, 1450.0],
+  "power_width": 20.0,
+  "signal_width": 3.0,
+  "power": {
+    "_comment": "stripe_y_frame = frame y of the 20 um M1 stripe centre; row-gap centre (core-local 219.15 + 97.4*k) + 700",
+    "VDD": {"stripe_y_frame": 1308.75},
+    "VSS": {"stripe_y_frame": 1698.35}
+  },
+  "pins": {
+    "led_pn[0]": "PAD1_IN",
+    "clk": "PAD2_OUT",
+    "led_pn[1]": "PAD3_IN",
+    "rst_n": "PAD4_OUT",
+    "led_pn[2]": "PAD5_IN",
+    "roll": "PAD6_OUT",
+    "led_pn[3]": "PAD7_IN",
+    "led_pn[4]": "PAD9_IN",
+    "led_pn[5]": "PAD11_IN",
+    "led_pn[6]": "PAD13_IN",
+    "face_pn[0]": "PAD15_IN",
+    "face_pn[1]": "PAD17_IN",
+    "face_pn[2]": "PAD19_IN",
+    "rolling_pn": "PAD21_IN"
+  },
+  "opad_list": "PAD1,PAD3,PAD5,PAD7,PAD9,PAD11,PAD13,PAD15,PAD17,PAD19,PAD21",
+  "frame": "3mmx3mm"
+}

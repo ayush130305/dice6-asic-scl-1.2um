@@ -1,0 +1,34 @@
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0222] Reading LEF file: /home/ayush-jain/scl/my_dtech/Open_Source_SCL_1.2micron_PDK_digital/open_source_scl_c1d/open_pdks/sclc1d/digital_c1d/lef/tech_c1d.lef
+[INFO ODB-0223]     Created 6 technology layers
+[INFO ODB-0224]     Created 1 technology vias
+[INFO ODB-0226] Finished LEF file:  /home/ayush-jain/scl/my_dtech/Open_Source_SCL_1.2micron_PDK_digital/open_source_scl_c1d/open_pdks/sclc1d/digital_c1d/lef/tech_c1d.lef
+[INFO ODB-0222] Reading LEF file: /home/ayush-jain/dice6/pnr/lef/core_c1d_gds.lef
+[INFO ODB-0225]     Created 68 library cells
+[INFO ODB-0226] Finished LEF file:  /home/ayush-jain/dice6/pnr/lef/core_c1d_gds.lef
+[INFO ODB-0127] Reading DEF file: /home/ayush-jain/dice6/pnr/dice6_core/4_route_signoff.def
+[INFO ODB-0128] Design: dice6_core
+[INFO ODB-0130]     Created 14 pins.
+[INFO ODB-0131]     Created 164 components and 899 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 328 connections.
+[INFO ODB-0133]     Created 208 nets and 571 connections.
+[INFO ODB-0134] Finished DEF file: /home/ayush-jain/dice6/pnr/dice6_core/4_route_signoff.def
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0008] extracting parasitics of dice6_core ...
+[INFO RCX-0435] Reading extraction model file /home/ayush-jain/scl/my_dtech/Open_Source_SCL_1.2micron_PDK_digital/open_source_scl_c1d/open_pdks/sclc1d/libs.tech/openrcx/scl_c1d.rcx.lib ...
+[INFO RCX-0436] RC segment generation dice6_core (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 614 rc segments
+[INFO RCX-0439] Coupling Cap extraction dice6_core ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0043] 2063 wires to be extracted
+[INFO RCX-0442] 47% completion -- 981 wires have been extracted
+[INFO RCX-0442] 100% completion -- 2063 wires have been extracted
+[INFO RCX-0045] Extract 208 nets, 762 rsegs, 762 caps, 1159 ccs
+[INFO RCX-0015] Finished extracting dice6_core.
+[INFO RCX-0016] Writing SPEF ...
+[INFO RCX-0443] 208 nets finished
+[INFO RCX-0017] Finished writing SPEF ...
+STA max: WNS(setup) 78.39215720669655 ns, WNS(hold) 2.406461320550373 ns, TNS 0.0

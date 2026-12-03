@@ -1,0 +1,167 @@
+* dice6_core from pnr/dice6_core/dice6_core_rt.v by flow/v2spice.py
+.SUBCKT dice6_core clk roll rolling_pn rst_n face_pn[2] face_pn[1] face_pn[0] led_pn[6] led_pn[5] led_pn[4] led_pn[3] led_pn[2] led_pn[1] led_pn[0] VDD VSS
+X_116_ u_dice.pending _050_ VDD VSS INVR01
+X_117_ u_dice.presc[10] _051_ VDD VSS INVR01
+X_118_ u_dice.presc[4] _052_ VDD VSS INVR01
+X_119_ u_dice.presc[7] _053_ VDD VSS INVR01
+X_120_ u_dice.presc[6] _054_ VDD VSS INVR01
+X_121_ _003_ _055_ VDD VSS INVR01
+X_122_ face[2] _056_ VDD VSS INVR01
+X_123_ face[1] face[2] _057_ VSS VDD NND201
+X_124_ face[0] _057_ led[4] VDD VSS NOR201
+X_125_ face[1] face[0] _058_ VSS VDD AND201
+X_126_ _056_ _058_ led[5] VDD VSS NOR201
+X_127_ face[0] _002_ _059_ VDD VSS NOR200
+X_128_ face[1] _056_ _060_ VSS VDD NND201
+X_129_ _059_ _060_ _061_ VDD VSS NOR200
+X_130_ led[5] _061_ _062_ VDD VSS NOR200
+X_131_ _062_ led[6] VSS VDD INVR02
+X_132_ face[2] _002_ _058_ _063_ VDD VSS NOR300
+X_133_ face[0] _057_ _064_ VSS VDD NND201
+X_134_ _063_ _064_ led[3] VDD VSS NOR200
+X_135_ u_dice.lfsr[15] u_dice.lfsr[10] _065_ VSS VDD NND201
+X_136_ u_dice.lfsr[15] u_dice.lfsr[10] _066_ VSS VDD XNR201
+X_137_ u_dice.lfsr[13] u_dice.lfsr[12] _067_ VSS VDD XOR201
+X_138_ _066_ _067_ u_dice.u_lfsr.fb VSS VDD XNR201
+X_139_ u_dice.presc[1] u_dice.presc[0] _078_[1] VSS VDD XOR201
+X_140_ u_dice.presc[2] u_dice.presc[0] u_dice.presc[1] _068_ VDD VSS AND301
+X_141_ u_dice.presc[1] u_dice.presc[0] u_dice.presc[2] _069_ VDD VSS ADNR01
+X_142_ _068_ _069_ _078_[2] VDD VSS NOR200
+X_143_ u_dice.presc[3] _068_ _070_ VSS VDD NND201
+X_144_ u_dice.presc[3] _068_ _078_[3] VSS VDD XOR201
+X_145_ _052_ _070_ _071_ VDD VSS NOR200
+X_146_ u_dice.presc[4] _070_ _078_[4] VSS VDD XNR201
+X_147_ u_dice.presc[1] u_dice.presc[0] u_dice.presc[3] u_dice.presc[4] u_dice.presc[5] u_dice.presc[2] _072_ VSS VDD NND601
+X_148_ u_dice.presc[5] _071_ _078_[5] VSS VDD XOR201
+X_149_ _054_ _072_ _073_ VDD VSS NOR200
+X_150_ u_dice.presc[6] _072_ _078_[6] VSS VDD XNR201
+X_151_ _053_ _054_ _072_ _074_ VDD VSS NOR300
+X_152_ u_dice.presc[7] _073_ _075_ VDD VSS NOR200
+X_153_ _074_ _075_ _078_[7] VDD VSS NOR200
+X_154_ u_dice.presc[8] _074_ _076_ VSS VDD NND201
+X_155_ u_dice.presc[8] _074_ _078_[8] VSS VDD XOR201
+X_156_ _074_ u_dice.presc[8] u_dice.presc[9] _000_ VDD VSS AND301
+X_157_ _000_ _010_ VDD VSS INVR01
+X_158_ u_dice.presc[9] _076_ _078_[9] VSS VDD XNR201
+X_159_ _051_ _010_ _011_ VSS VDD OR2101
+X_160_ u_dice.presc[10] _010_ _078_[10] VSS VDD XNR201
+X_161_ u_dice.presc[10] u_dice.presc[11] u_dice.presc[8] u_dice.presc[9] _012_ VSS VDD NND401
+X_162_ _053_ _054_ _072_ _012_ _013_ VSS VDD NOR401
+X_163_ u_dice.presc[11] _011_ _078_[11] VSS VDD XNR201
+X_164_ u_dice.presc[12] _013_ _078_[12] VSS VDD XOR201
+X_165_ u_dice.presc[12] _013_ u_dice.presc[13] _014_ VDD VSS ADNR01
+X_166_ u_dice.presc[13] u_dice.presc[12] _015_ VSS VDD NND201
+X_167_ _013_ u_dice.presc[12] u_dice.presc[13] _016_ VDD VSS AND301
+X_168_ _014_ _016_ _078_[13] VDD VSS NOR200
+X_169_ u_dice.presc[14] _016_ _078_[14] VSS VDD XOR201
+X_170_ u_dice.presc[14] _016_ u_dice.presc[15] _017_ VDD VSS ADNR01
+X_171_ u_dice.presc[15] u_dice.presc[14] _018_ VSS VDD NND201
+X_172_ _015_ _018_ _019_ VDD VSS NOR200
+X_173_ _012_ _015_ _018_ _020_ VDD VSS NOR300
+X_174_ _013_ _019_ _021_ VSS VDD AND201
+X_175_ _017_ net2 _078_[15] VDD VSS NOR200
+X_176_ _021_ u_dice.u_btn.samp _004_ net10 VDD VSS MX2101
+X_177_ u_dice.presc[4] u_dice.presc[7] _022_ VSS VDD NND201
+X_178_ _054_ _077_[0] _022_ _023_ VDD VSS NOR300
+X_179_ u_dice.presc[1] u_dice.presc[3] _024_ VSS VDD NND201
+X_180_ u_dice.presc[2] u_dice.presc[5] _025_ VSS VDD NND201
+X_181_ u_dice.u_btn.samp net9 _026_ VSS VDD XOR201
+X_182_ _024_ _025_ _026_ _027_ VDD VSS NOR300
+X_183_ _027_ _023_ _020_ _028_ VDD VSS AND301
+X_184_ _028_ net13 _005_ net9 VDD VSS MX2101
+X_185_ _050_ _065_ _029_ VDD VSS NOR200
+X_186_ u_dice.btn_prev _029_ _030_ VDD VSS NOR200
+X_187_ net11 _030_ _006_ VDD VSS NOR200
+X_188_ u_dice.pending _065_ u_dice.btn_prev _031_ VDD VSS ADNR01
+X_189_ _055_ _031_ _032_ VDD VSS NOR201
+X_190_ net12 _032_ _033_ net2 VDD VSS MX2101
+X_191_ net12 _057_ _034_ VSS VDD NND201
+X_192_ _034_ _035_ VDD VSS INVR01
+X_193_ net12 _001_ _036_ VDD VSS NOR200
+X_194_ net8 _035_ _036_ _037_ VDD VSS ADNR01
+X_195_ _033_ net7 _007_ _037_ VDD VSS MX2101
+X_196_ u_dice.lfsr[10] u_dice.lfsr[5] _038_ VSS VDD AND201
+X_197_ u_dice.lfsr[10] u_dice.lfsr[5] _039_ VDD VSS NOR200
+X_198_ net12 _038_ _039_ _040_ VDD VSS NOR300
+X_199_ net6 net8 _041_ VDD VSS NOR200
+X_200_ _058_ _034_ _041_ _042_ VDD VSS NOR300
+X_201_ _040_ _042_ _043_ VSS VDD OR2101
+X_202_ _033_ net5 _008_ _043_ VDD VSS MX2101
+X_203_ face[1] face[0] face[2] _044_ VDD VSS NOR300
+X_204_ _002_ _058_ _044_ _045_ VDD VSS NOR300
+X_205_ _002_ _058_ _045_ _046_ VDD VSS ADNR01
+X_206_ u_dice.lfsr[15] _038_ net12 _047_ VDD VSS ADNR01
+X_207_ u_dice.lfsr[15] _038_ _047_ _048_ VSS VDD ORND01
+X_208_ _034_ _046_ _048_ _049_ VSS VDD ORND01
+X_209_ _033_ net3 _009_ _049_ VDD VSS MX2101
+X_210_ clknet_2_2__leaf_clk _004_ rst_n _080_ u_dice.u_btn.samp VSS VDD DFCL11
+X_211_ clknet_2_2__leaf_clk _005_ rst_n _079_ rolling VSS VDD DFCL11
+X_212_ clknet_2_1__leaf_clk _006_ rst_n _081_ u_dice.pending VSS VDD DFCL11
+X_213_ clknet_2_2__leaf_clk u_dice.u_btn.s1 rst_n _082_ u_dice.u_btn.s2 VSS VDD DFCL11
+X_214_ clknet_2_2__leaf_clk roll rst_n _083_ u_dice.u_btn.s1 VSS VDD DFCL11
+X_215_ clknet_2_1__leaf_clk u_dice.u_lfsr.fb rst_n _084_ u_dice.lfsr[0] VSS VDD DFPR11
+X_216_ clknet_2_1__leaf_clk u_dice.lfsr[0] rst_n _085_ u_dice.lfsr[1] VSS VDD DFCL11
+X_217_ clknet_2_1__leaf_clk u_dice.lfsr[1] rst_n _086_ u_dice.lfsr[2] VSS VDD DFCL11
+X_218_ clknet_2_1__leaf_clk u_dice.lfsr[2] rst_n _087_ u_dice.lfsr[3] VSS VDD DFCL11
+X_219_ clknet_2_1__leaf_clk u_dice.lfsr[3] rst_n _088_ u_dice.lfsr[4] VSS VDD DFCL11
+X_220_ clknet_2_3__leaf_clk u_dice.lfsr[4] rst_n _001_ u_dice.lfsr[5] VSS VDD DFPR11
+X_221_ clknet_2_3__leaf_clk u_dice.lfsr[5] rst_n _089_ u_dice.lfsr[6] VSS VDD DFPR11
+X_222_ clknet_2_3__leaf_clk u_dice.lfsr[6] rst_n _090_ u_dice.lfsr[7] VSS VDD DFPR11
+X_223_ clknet_2_3__leaf_clk u_dice.lfsr[7] rst_n _091_ u_dice.lfsr[8] VSS VDD DFCL11
+X_224_ clknet_2_3__leaf_clk u_dice.lfsr[8] rst_n _092_ u_dice.lfsr[9] VSS VDD DFCL11
+X_225_ clknet_2_3__leaf_clk u_dice.lfsr[9] rst_n _093_ u_dice.lfsr[10] VSS VDD DFPR11
+X_226_ clknet_2_1__leaf_clk u_dice.lfsr[10] rst_n _094_ u_dice.lfsr[11] VSS VDD DFPR11
+X_227_ clknet_2_1__leaf_clk u_dice.lfsr[11] rst_n _095_ u_dice.lfsr[12] VSS VDD DFCL11
+X_228_ clknet_2_1__leaf_clk u_dice.lfsr[12] rst_n _096_ u_dice.lfsr[13] VSS VDD DFPR11
+X_229_ clknet_2_1__leaf_clk u_dice.lfsr[13] rst_n _097_ u_dice.lfsr[14] VSS VDD DFCL11
+X_230_ clknet_2_1__leaf_clk u_dice.lfsr[14] rst_n _098_ u_dice.lfsr[15] VSS VDD DFPR11
+X_231_ clknet_2_0__leaf_clk _077_[0] rst_n _077_[0] u_dice.presc[0] VSS VDD DFCL11
+X_232_ clknet_2_0__leaf_clk _078_[1] rst_n _099_ u_dice.presc[1] VSS VDD DFCL11
+X_233_ clknet_2_0__leaf_clk _078_[2] rst_n _100_ u_dice.presc[2] VSS VDD DFCL11
+X_234_ clknet_2_0__leaf_clk _078_[3] rst_n _101_ u_dice.presc[3] VSS VDD DFCL11
+X_235_ clknet_2_0__leaf_clk _078_[4] rst_n _102_ u_dice.presc[4] VSS VDD DFCL11
+X_236_ clknet_2_0__leaf_clk _078_[5] rst_n _103_ u_dice.presc[5] VSS VDD DFCL11
+X_237_ clknet_2_0__leaf_clk _078_[6] rst_n _104_ u_dice.presc[6] VSS VDD DFCL11
+X_238_ clknet_2_0__leaf_clk _078_[7] rst_n _105_ u_dice.presc[7] VSS VDD DFCL11
+X_239_ clknet_2_0__leaf_clk _078_[8] rst_n _106_ u_dice.presc[8] VSS VDD DFCL11
+X_240_ clknet_2_0__leaf_clk _078_[9] rst_n _107_ u_dice.presc[9] VSS VDD DFCL11
+X_241_ clknet_2_1__leaf_clk _078_[10] rst_n _108_ u_dice.presc[10] VSS VDD DFCL11
+X_242_ clknet_2_1__leaf_clk _078_[11] rst_n _109_ u_dice.presc[11] VSS VDD DFCL11
+X_243_ clknet_2_2__leaf_clk _078_[12] rst_n _110_ u_dice.presc[12] VSS VDD DFCL11
+X_244_ clknet_2_2__leaf_clk _078_[13] rst_n _111_ u_dice.presc[13] VSS VDD DFCL11
+X_245_ clknet_2_2__leaf_clk _078_[14] rst_n _112_ u_dice.presc[14] VSS VDD DFCL11
+X_246_ clknet_2_2__leaf_clk _078_[15] rst_n _113_ u_dice.presc[15] VSS VDD DFCL11
+X_247_ clknet_2_2__leaf_clk net11 rst_n _003_ u_dice.btn_prev VSS VDD DFCL11
+X_248_ clknet_2_3__leaf_clk _007_ rst_n _115_ face[0] VSS VDD DFCL11
+X_249_ clknet_2_3__leaf_clk _008_ rst_n _114_ face[1] VSS VDD DFCL11
+X_250_ clknet_2_2__leaf_clk _009_ rst_n _002_ face[2] VSS VDD DFCL11
+Xdrv_face[0].u_drv net8 face_pn[0] VDD VSS INVR05
+Xdrv_face[1].u_drv net6 face_pn[1] VDD VSS INVR05
+Xdrv_face[2].u_drv net4 face_pn[2] VDD VSS INVR05
+Xdrv_led[0].u_drv net1 led_pn[0] VDD VSS INVR05
+Xdrv_led[1].u_drv led[5] led_pn[1] VDD VSS INVR05
+Xdrv_led[2].u_drv led[4] led_pn[2] VDD VSS INVR05
+Xdrv_led[3].u_drv led[3] led_pn[3] VDD VSS INVR05
+Xdrv_led[4].u_drv led[4] led_pn[4] VDD VSS INVR05
+Xdrv_led[5].u_drv led[5] led_pn[5] VDD VSS INVR05
+Xdrv_led[6].u_drv led[6] led_pn[6] VDD VSS INVR05
+Xu_drv_rolling net11 rolling_pn VDD VSS INVR05
+Xmax_cap1 led[6] net1 VDD VSS CDRI01
+Xmax_cap2 _021_ net2 VDD VSS CDRI01
+Xmax_cap3 net4 net3 VDD VSS CDRI01
+Xmax_cap4 face[2] net4 VDD VSS CDRI01
+Xmax_cap5 net6 net5 VDD VSS CDRI01
+Xmax_cap6 face[1] net6 VDD VSS CDRI01
+Xmax_cap7 net8 net7 VDD VSS CDRI01
+Xmax_cap8 face[0] net8 VDD VSS CDRI01
+Xmax_cap9 net10 net9 VDD VSS CDRI01
+Xwire10 u_dice.u_btn.s2 net10 VDD VSS CDRI01
+Xmax_cap11 net12 net11 VDD VSS CDRI01
+Xwire12 rolling net12 VDD VSS CDRI01
+Xmax_cap13 rolling net13 VDD VSS CDRI01
+Xclkbuf_0_clk clk clknet_0_clk VDD VSS CDRI01
+Xclkbuf_2_0__f_clk clknet_0_clk clknet_2_0__leaf_clk VDD VSS CDRI01
+Xclkbuf_2_1__f_clk clknet_0_clk clknet_2_1__leaf_clk VDD VSS CDRI01
+Xclkbuf_2_2__f_clk clknet_0_clk clknet_2_2__leaf_clk VDD VSS CDRI01
+Xclkbuf_2_3__f_clk clknet_0_clk clknet_2_3__leaf_clk VDD VSS CDRI01
+.ENDS dice6_core

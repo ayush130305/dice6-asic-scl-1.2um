@@ -1,0 +1,35 @@
+Startpoint: _248_ (rising edge-triggered flip-flop clocked by CLK)
+Endpoint: led_pn[0] (output port clocked by CLK)
+Path Group: CLK
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock CLK (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.526    0.526 ^ clkbuf_0_clk/Q (CDRI01)
+   0.389    0.914 ^ clkbuf_2_3__f_clk/Q (CDRI01)
+   0.000    0.915 ^ _248_/C (DFCL11)
+   1.406    2.320 v _248_/Q (DFCL11)
+   1.370    3.690 v _125_/OUT1 (AND201)
+   2.096    5.786 ^ _126_/OUT1 (NOR201)
+   1.102    6.888 v _130_/OUT1 (NOR200)
+   0.701    7.588 ^ _131_/OUT1 (INVR02)
+   0.306    7.894 ^ max_cap1/Q (CDRI01)
+   0.335    8.230 v drv_led[0].u_drv/OUT1 (INVR05)
+   0.000    8.230 v led_pn[0] (out)
+            8.230   data arrival time
+
+ 100.000  100.000   clock CLK (rise edge)
+   0.000  100.000   clock network delay (propagated)
+   0.000  100.000   clock reconvergence pessimism
+ -10.000   90.000   output external delay
+           90.000   data required time
+-----------------------------------------------------------
+           90.000   data required time
+           -8.230   data arrival time
+-----------------------------------------------------------
+           81.770   slack (MET)
+
+

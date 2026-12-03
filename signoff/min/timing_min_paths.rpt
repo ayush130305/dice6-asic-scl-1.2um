@@ -1,0 +1,33 @@
+Startpoint: _231_ (rising edge-triggered flip-flop clocked by CLK)
+Endpoint: _231_ (rising edge-triggered flip-flop clocked by CLK)
+Path Group: CLK
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock CLK (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.526    0.526 ^ clkbuf_0_clk/Q (CDRI01)
+   0.440    0.965 ^ clkbuf_2_0__f_clk/Q (CDRI01)
+   0.000    0.966 ^ _231_/C (DFCL11)
+   1.072    2.037 ^ _231_/QB (DFCL11)
+   0.000    2.037 ^ _231_/D (DFCL11)
+            2.037   data arrival time
+
+   0.000    0.000   clock CLK (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.526    0.526 ^ clkbuf_0_clk/Q (CDRI01)
+   0.440    0.965 ^ clkbuf_2_0__f_clk/Q (CDRI01)
+   0.000    0.966 ^ _231_/C (DFCL11)
+   0.000    0.966   clock reconvergence pessimism
+   0.215    1.180   library hold time
+            1.180   data required time
+-----------------------------------------------------------
+            1.180   data required time
+           -2.037   data arrival time
+-----------------------------------------------------------
+            0.857   slack (MET)
+
+

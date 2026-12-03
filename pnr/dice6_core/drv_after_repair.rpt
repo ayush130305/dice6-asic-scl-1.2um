@@ -1,0 +1,8 @@
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+wire10/Q                                0.81    0.91   -0.11 (VIOLATED)
+max_cap9/Q                              0.81    0.81   -0.01 (VIOLATED)
+wire12/Q                                0.81    0.81   -0.00 (VIOLATED)
+

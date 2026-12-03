@@ -1,0 +1,882 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `syn/synth_dice6_core.ys' --
+
+1. Executing Liberty frontend: /home/ayush-jain/scl/my_dtech/Open_Source_SCL_1.2micron_PDK_digital/open_source_scl_c1d/open_pdks/sclc1d/digital_c1d/lib/c1d_core_typ.lib
+Imported 63 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: rtl/lfsr16.v
+Parsing Verilog input from `rtl/lfsr16.v' to AST representation.
+Generating RTLIL representation for module `\lfsr16'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/btn_sync.v
+Parsing Verilog input from `rtl/btn_sync.v' to AST representation.
+Generating RTLIL representation for module `\btn_sync'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/dice6_top.v
+Parsing Verilog input from `rtl/dice6_top.v' to AST representation.
+Generating RTLIL representation for module `\dice6_top'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/chip/dice6_core.v
+Parsing Verilog input from `rtl/chip/dice6_core.v' to AST representation.
+Generating RTLIL representation for module `\dice6_core'.
+Successfully finished Verilog frontend.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \dice6_core
+Used module:     \dice6_top
+Used module:         \btn_sync
+Used module:         \lfsr16
+
+6.2. Analyzing design hierarchy..
+Top module:  \dice6_core
+Used module:     \dice6_top
+Used module:         \btn_sync
+Used module:         \lfsr16
+Removed 0 unused modules.
+
+7. Executing SYNTH pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \dice6_core
+Used module:     \dice6_top
+Used module:         \btn_sync
+Used module:         \lfsr16
+
+7.1.2. Analyzing design hierarchy..
+Top module:  \dice6_core
+Used module:     \dice6_top
+Used module:         \btn_sync
+Used module:         \lfsr16
+Removed 0 unused modules.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/dice6_top.v:62$21 in module dice6_top.
+Marked 3 switch rules as full_case in process $proc$rtl/dice6_top.v:40$10 in module dice6_top.
+Marked 1 switch rules as full_case in process $proc$rtl/btn_sync.v:16$6 in module btn_sync.
+Marked 1 switch rules as full_case in process $proc$rtl/lfsr16.v:18$4 in module lfsr16.
+Removed a total of 0 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 1 assignment to connection.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\dice6_top.$proc$rtl/dice6_top.v:40$10'.
+Found async reset \rst_n in `\btn_sync.$proc$rtl/btn_sync.v:16$6'.
+Found async reset \rst_n in `\lfsr16.$proc$rtl/lfsr16.v:18$4'.
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dice6_top.$proc$rtl/dice6_top.v:62$21'.
+     1/1: $1\led[6:0]
+Creating decoders for process `\dice6_top.$proc$rtl/dice6_top.v:40$10'.
+     1/4: $0\btn_prev[0:0]
+     2/4: $0\presc[15:0]
+     3/4: $0\pending[0:0]
+     4/4: $0\face[2:0]
+Creating decoders for process `\btn_sync.$proc$rtl/btn_sync.v:16$6'.
+     1/4: $0\s2[0:0]
+     2/4: $0\s1[0:0]
+     3/4: $0\samp[0:0]
+     4/4: $0\btn_q[0:0]
+Creating decoders for process `\lfsr16.$proc$rtl/lfsr16.v:18$4'.
+     1/1: $0\q[15:0]
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\dice6_top.\led' from process `\dice6_top.$proc$rtl/dice6_top.v:62$21'.
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dice6_top.\face' using process `\dice6_top.$proc$rtl/dice6_top.v:40$10'.
+  created $adff cell `$procdff$58' with positive edge clock and positive level reset.
+Creating register for signal `\dice6_top.\presc' using process `\dice6_top.$proc$rtl/dice6_top.v:40$10'.
+  created $adff cell `$procdff$63' with positive edge clock and positive level reset.
+Creating register for signal `\dice6_top.\btn_prev' using process `\dice6_top.$proc$rtl/dice6_top.v:40$10'.
+  created $adff cell `$procdff$68' with positive edge clock and positive level reset.
+Creating register for signal `\dice6_top.\pending' using process `\dice6_top.$proc$rtl/dice6_top.v:40$10'.
+  created $adff cell `$procdff$73' with positive edge clock and positive level reset.
+Creating register for signal `\btn_sync.\btn_q' using process `\btn_sync.$proc$rtl/btn_sync.v:16$6'.
+  created $adff cell `$procdff$78' with positive edge clock and positive level reset.
+Creating register for signal `\btn_sync.\s1' using process `\btn_sync.$proc$rtl/btn_sync.v:16$6'.
+  created $adff cell `$procdff$83' with positive edge clock and positive level reset.
+Creating register for signal `\btn_sync.\s2' using process `\btn_sync.$proc$rtl/btn_sync.v:16$6'.
+  created $adff cell `$procdff$88' with positive edge clock and positive level reset.
+Creating register for signal `\btn_sync.\samp' using process `\btn_sync.$proc$rtl/btn_sync.v:16$6'.
+  created $adff cell `$procdff$93' with positive edge clock and positive level reset.
+Creating register for signal `\lfsr16.\q' using process `\lfsr16.$proc$rtl/lfsr16.v:18$4'.
+  created $adff cell `$procdff$98' with positive edge clock and positive level reset.
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\dice6_top.$proc$rtl/dice6_top.v:62$21'.
+Removing empty process `dice6_top.$proc$rtl/dice6_top.v:62$21'.
+Found and cleaned up 4 empty switches in `\dice6_top.$proc$rtl/dice6_top.v:40$10'.
+Removing empty process `dice6_top.$proc$rtl/dice6_top.v:40$10'.
+Found and cleaned up 2 empty switches in `\btn_sync.$proc$rtl/btn_sync.v:16$6'.
+Removing empty process `btn_sync.$proc$rtl/btn_sync.v:16$6'.
+Removing empty process `lfsr16.$proc$rtl/lfsr16.v:18$4'.
+Cleaned up 7 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+Optimizing module dice6_top.
+<suppressed ~9 debug messages>
+Optimizing module btn_sync.
+<suppressed ~8 debug messages>
+Optimizing module lfsr16.
+<suppressed ~2 debug messages>
+
+7.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module dice6_top.
+Deleting now unused module btn_sync.
+Deleting now unused module lfsr16.
+<suppressed ~3 debug messages>
+
+7.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+Removed 12 unused cells and 45 unused wires.
+<suppressed ~13 debug messages>
+
+7.6. Executing CHECK pass (checking for obvious problems).
+Checking module dice6_core...
+Found and reported 0 problems.
+
+7.7. Executing OPT pass (performing simple optimizations).
+
+7.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dice6_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+7.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dice6_core.
+Performed a total of 0 changes.
+
+7.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.7.9. Finished OPT passes. (There is nothing left to do.)
+
+7.8. Executing FSM pass (extract and optimize FSM).
+
+7.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+7.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+7.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+7.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+7.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7.9. Executing OPT pass (performing simple optimizations).
+
+7.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dice6_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+7.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dice6_core.
+Performed a total of 0 changes.
+
+7.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_dice.\u_btn.$procdff$93 ($adff) from module dice6_core (D = \u_dice.u_btn.s2, Q = \u_dice.u_btn.samp).
+Adding EN signal on $flatten\u_dice.\u_btn.$procdff$78 ($adff) from module dice6_core (D = \u_dice.u_btn.s2, Q = \u_dice.u_btn.btn_q).
+Adding EN signal on $flatten\u_dice.$procdff$73 ($adff) from module dice6_core (D = $flatten\u_dice.$0\pending[0:0], Q = \u_dice.pending).
+Adding EN signal on $flatten\u_dice.$procdff$58 ($adff) from module dice6_core (D = $flatten\u_dice.$0\face[2:0], Q = \u_dice.face).
+
+7.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+Removed 3 unused cells and 3 unused wires.
+<suppressed ~4 debug messages>
+
+7.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+<suppressed ~2 debug messages>
+
+7.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dice6_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+7.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dice6_core.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$105: { \u_dice.presc $flatten\u_dice.\u_btn.$eq$rtl/btn_sync.v:27$8_Y }
+  Optimizing cells in module \dice6_core.
+Performed a total of 1 changes.
+
+7.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+7.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+7.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dice6_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+7.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dice6_core.
+Performed a total of 0 changes.
+
+7.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.9.23. Finished OPT passes. (There is nothing left to do.)
+
+7.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell dice6_core.$auto$opt_dff.cc:195:make_patterns_logic$115 ($ne).
+Removed top 2 bits (of 3) from port B of cell dice6_core.$flatten\u_dice.$procmux$29_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell dice6_core.$flatten\u_dice.$procmux$28_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell dice6_core.$flatten\u_dice.$procmux$27_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell dice6_core.$flatten\u_dice.$add$rtl/dice6_top.v:55$20 ($add).
+Removed top 2 bits (of 3) from port B of cell dice6_core.$flatten\u_dice.$add$rtl/dice6_top.v:51$16 ($add).
+Removed top 15 bits (of 16) from port B of cell dice6_core.$flatten\u_dice.$add$rtl/dice6_top.v:47$12 ($add).
+
+7.11. Executing PEEPOPT pass (run peephole optimizers).
+
+7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module dice6_core:
+  creating $macc model for $flatten\u_dice.$add$rtl/dice6_top.v:47$12 ($add).
+  creating $macc model for $flatten\u_dice.$add$rtl/dice6_top.v:51$16 ($add).
+  creating $macc model for $flatten\u_dice.$add$rtl/dice6_top.v:55$20 ($add).
+  creating $alu model for $macc $flatten\u_dice.$add$rtl/dice6_top.v:55$20.
+  creating $alu model for $macc $flatten\u_dice.$add$rtl/dice6_top.v:51$16.
+  creating $alu model for $macc $flatten\u_dice.$add$rtl/dice6_top.v:47$12.
+  creating $alu model for $flatten\u_dice.$ge$rtl/dice6_top.v:51$14 ($ge): new $alu
+  creating $alu model for $flatten\u_dice.$lt$rtl/dice6_top.v:54$18 ($lt): new $alu
+  creating $alu model for $flatten\u_dice.$procmux$24_CMP0 ($eq): merged with $flatten\u_dice.$ge$rtl/dice6_top.v:51$14.
+  creating $alu cell for $flatten\u_dice.$lt$rtl/dice6_top.v:54$18: $auto$alumacc.cc:495:replace_alu$120
+  creating $alu cell for $flatten\u_dice.$ge$rtl/dice6_top.v:51$14, $flatten\u_dice.$procmux$24_CMP0: $auto$alumacc.cc:495:replace_alu$125
+  creating $alu cell for $flatten\u_dice.$add$rtl/dice6_top.v:47$12: $auto$alumacc.cc:495:replace_alu$138
+  creating $alu cell for $flatten\u_dice.$add$rtl/dice6_top.v:51$16: $auto$alumacc.cc:495:replace_alu$141
+  creating $alu cell for $flatten\u_dice.$add$rtl/dice6_top.v:55$20: $auto$alumacc.cc:495:replace_alu$144
+  created 5 $alu and 0 $macc cells.
+
+7.14. Executing SHARE pass (SAT-based resource sharing).
+
+7.15. Executing OPT pass (performing simple optimizations).
+
+7.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dice6_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+7.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dice6_core.
+Performed a total of 0 changes.
+
+7.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+7.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dice6_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+7.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dice6_core.
+Performed a total of 0 changes.
+
+7.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.15.16. Finished OPT passes. (There is nothing left to do.)
+
+7.16. Executing MEMORY pass.
+
+7.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.18. Executing OPT pass (performing simple optimizations).
+
+7.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+<suppressed ~8 debug messages>
+
+7.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+7.18.5. Finished fast OPT passes.
+
+7.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7.20. Executing OPT pass (performing simple optimizations).
+
+7.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dice6_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+7.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dice6_core.
+    Consolidated identical input bits for $pmux cell $flatten\u_dice.$procmux$23:
+      Old ports: A=7'0000000, B=42'000100010000011001001110001111010111110111, Y=\led
+      New ports: A=4'0000, B=24'100000011001001110110111, Y=\led [3:0]
+      New connections: \led [6:4] = { \led [0] \led [1] \led [2] }
+  Optimizing cells in module \dice6_core.
+Performed a total of 1 changes.
+
+7.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.20.6. Executing OPT_SHARE pass.
+
+7.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dice6_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+7.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dice6_core.
+Performed a total of 0 changes.
+
+7.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+Removed a total of 0 cells.
+
+7.20.14. Executing OPT_SHARE pass.
+
+7.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+
+7.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+
+7.20.18. Finished OPT passes. (There is nothing left to do.)
+
+7.21. Executing TECHMAP pass (map to technology primitives).
+
+7.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.21.2. Continuing TECHMAP pass.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$a13703aa027da371a1931fc542d213d7de559b19\_90_pmux for cells of type $pmux.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~661 debug messages>
+
+7.22. Executing OPT pass (performing simple optimizations).
+
+7.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+<suppressed ~200 debug messages>
+
+7.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+<suppressed ~102 debug messages>
+Removed a total of 34 cells.
+
+7.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+Removed 21 unused cells and 256 unused wires.
+<suppressed ~22 debug messages>
+
+7.22.5. Finished fast OPT passes.
+
+7.23. Executing ABC pass (technology mapping using ABC).
+
+7.23.1. Extracting gate netlist of module `\dice6_core' to `<abc-temp-dir>/input.blif'..
+Extracted 128 gates and 159 wires to a netlist network with 29 inputs and 29 outputs.
+
+7.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:       23
+ABC RESULTS:               MUX cells:        6
+ABC RESULTS:              NAND cells:       17
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        7
+ABC RESULTS:                OR cells:       25
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:              XNOR cells:        9
+ABC RESULTS:               XOR cells:       13
+ABC RESULTS:        internal signals:      101
+ABC RESULTS:           input signals:       29
+ABC RESULTS:          output signals:       29
+Removing temp directory.
+
+7.24. Executing OPT pass (performing simple optimizations).
+
+7.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dice6_core.
+<suppressed ~4 debug messages>
+
+7.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dice6_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+7.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+Removed 1 unused cells and 114 unused wires.
+<suppressed ~2 debug messages>
+
+7.24.5. Finished fast OPT passes.
+
+7.25. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `dice6_core'. Setting top module to dice6_core.
+
+7.25.1. Analyzing design hierarchy..
+Top module:  \dice6_core
+
+7.25.2. Analyzing design hierarchy..
+Top module:  \dice6_core
+Removed 0 unused modules.
+
+7.26. Printing statistics.
+
+=== dice6_core ===
+
+   Number of wires:                123
+   Number of wire bits:            224
+   Number of public wires:          34
+   Number of public wire bits:     105
+   Number of ports:                  6
+   Number of port bits:             14
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                164
+     $_ANDNOT_                      22
+     $_AND_                          6
+     $_DFFE_PN0P_                    6
+     $_DFF_PN0_                     27
+     $_DFF_PN1_                      8
+     $_MUX_                          6
+     $_NAND_                        17
+     $_NOR_                          3
+     $_NOT_                          6
+     $_ORNOT_                        2
+     $_OR_                          25
+     $_XNOR_                         9
+     $_XOR_                         13
+     $scopeinfo                      3
+     INVR05                         11
+
+7.27. Executing CHECK pass (checking for obvious problems).
+Checking module dice6_core...
+Found and reported 0 problems.
+
+8. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFFL11 (noninv, pins=4, area=6.67) is a direct match for cell type $_DFF_P_.
+  cell DFCL11 (noninv, pins=5, area=8.00) is a direct match for cell type $_DFF_PN0_.
+  cell DFPR11 (noninv, pins=5, area=8.40) is a direct match for cell type $_DFF_PN1_.
+  cell DFPC11 (noninv, pins=6, area=9.67) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFFL11 _DFF_P_ (.C( C), .D( D), .Q( Q), .QB(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFCL11 _DFF_PN0_ (.C( C), .CLRB( R), .D( D), .Q( Q), .QB(~Q));
+    \DFPR11 _DFF_PN1_ (.C( C), .D( D), .PRB( R), .Q( Q), .QB(~Q));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFPC11 _DFFSR_PNN_ (.C( C), .CLRB( R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+8.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\dice6_core':
+  mapped 33 $_DFF_PN0_ cells to \DFCL11 cells.
+  mapped 8 $_DFF_PN1_ cells to \DFPR11 cells.
+
+9. Executing ABC pass (technology mapping using ABC).
+
+9.1. Extracting gate netlist of module `\dice6_core' to `<abc-temp-dir>/input.blif'..
+Extracted 115 gates and 148 wires to a netlist network with 33 inputs and 26 outputs.
+
+9.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/ayush-jain/Desktop/ic design/dice6/syn/c1d_core_typ_routable.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.00 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/home/ayush-jain/Desktop/ic design/dice6/syn/c1d_core_typ_routable.lib" has 35 cells (9 skipped: 7 seq; 2 tri-state; 0 no func; 0 dont_use).  Time =     0.00 sec
+ABC: Memory =    1.15 MB. Time =     0.00 sec
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Warning: Detected 9 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.1.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR01 cells:        7
+ABC RESULTS:            AND201 cells:        3
+ABC RESULTS:            AND301 cells:        3
+ABC RESULTS:            INVR01 cells:        9
+ABC RESULTS:            MX2101 cells:        6
+ABC RESULTS:            NND201 cells:       12
+ABC RESULTS:            NND301 cells:        1
+ABC RESULTS:            NND401 cells:        1
+ABC RESULTS:            NND601 cells:        1
+ABC RESULTS:            NOR200 cells:       21
+ABC RESULTS:            NOR300 cells:        9
+ABC RESULTS:            NOR401 cells:        1
+ABC RESULTS:            OR2101 cells:        2
+ABC RESULTS:            ORND01 cells:        2
+ABC RESULTS:            XNR201 cells:        7
+ABC RESULTS:            XOR201 cells:        8
+ABC RESULTS:        internal signals:       89
+ABC RESULTS:           input signals:       33
+ABC RESULTS:          output signals:       26
+Removing temp directory.
+
+10. Executing TECHMAP pass (map to technology primitives).
+
+10.1. Executing Verilog-2005 frontend: syn/map_nnd301.v
+Parsing Verilog input from `syn/map_nnd301.v' to AST representation.
+Generating RTLIL representation for module `\_nnd301_'.
+Successfully finished Verilog frontend.
+
+10.2. Continuing TECHMAP pass.
+Using template _nnd301_ for cells of type NND301.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+11. Executing HILOMAP pass (mapping to constant drivers).
+
+12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dice6_core..
+Removed 3 unused cells and 172 unused wires.
+<suppressed ~21 debug messages>
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module dice6_core...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== dice6_core ===
+
+   Number of wires:                133
+   Number of wire bits:            209
+   Number of public wires:          17
+   Number of public wire bits:      63
+   Number of ports:                  6
+   Number of port bits:             14
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                146
+     ADNR01                          7
+     AND201                          3
+     AND301                          4
+     DFCL11                         33
+     DFPR11                          8
+     INVR01                         10
+     INVR05                         11
+     MX2101                          6
+     NND201                         12
+     NND401                          1
+     NND601                          1
+     NOR200                         21
+     NOR300                          9
+     NOR401                          1
+     OR2101                          2
+     ORND01                          2
+     XNR201                          7
+     XOR201                          8
+
+   Chip area for module '\dice6_core': 535.990000
+     of which used for sequential elements: 331.200000 (61.79%)
+
+15. Executing Verilog backend.
+
+15.1. Executing BMUXMAP pass.
+
+15.2. Executing DEMUXMAP pass.
+Dumping module `\dice6_core'.
+
+End of script. Logfile hash: 4e4c4e69db, CPU: user 0.09s system 0.00s, MEM: 18.93 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 51% 2x abc (0 sec), 10% 23x opt_expr (0 sec), ...
